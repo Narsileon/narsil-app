@@ -9,7 +9,7 @@
 				class="text-primary"
 				name="fa-solid-globe"
 			/>
-			{{ $page['urls'][0]['display_language'] ?? $session['locale'] }}
+			{{ $displayLanguage }}
 			<x-narsil::ui.icon.icon-root
 				class="text-primary size-4 transition-transform"
 				name="fa-regular-chevron-down"

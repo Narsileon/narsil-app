@@ -1,7 +1,5 @@
 # Structure
 
-The Laravel host app composes Narsil CMS content and app-specific Blade components.
-
 ```text
 .  # Narsil app root
 ├── app/  # Host-specific Laravel code
@@ -22,12 +20,7 @@ The Laravel host app composes Narsil CMS content and app-specific Blade componen
 │   └── seeders/  # Database seeders
 │       └── Entities/  # Entity seeders
 ├── docs/  # Documentation
-│   ├── commands/  # Command documentation
-│   │   ├── index.md  # Command index
-│   │   ├── narsil-skills.md  # Narsil Skills check and fix commands
-│   │   └── pint.md  # PHP formatting commands
-│   ├── index.md  # Documentation index
-│   └── structure.md  # Root structure reference
+│   └── commands/  # Command documentation
 ├── public/  # Web root and built assets
 ├── resources/  # Frontend and Blade resources
 │   ├── css/  # Stylesheets

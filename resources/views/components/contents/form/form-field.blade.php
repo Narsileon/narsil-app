@@ -1,9 +1,8 @@
 @php
-	$isToggle = in_array($fieldType, ['checkbox', 'switch'], true);
-	$fieldClasses = $isToggle ? 'flex-row-reverse items-center justify-end gap-2' : 'flex-col gap-2';
+	$fieldClasses = $fieldType === 'checkbox' ? 'flex-row-reverse items-center justify-end gap-2' : 'flex-col gap-2';
 @endphp
 
-<label
+<div
 	{{ $attributes->twMerge(
 	        'md:col-span-' .
 	            max(1, min(12, (int) (($fieldData['width'] ?? 100) / 8.333))) .
@@ -16,53 +15,65 @@
 	        'data-slot' => 'form-field',
 	    ]) }}
 >
-	<x-narsil::blocks.label.label-root
-		:required="$fieldData['required'] ?? false"
-	>
-		{{ $fieldData['label'] ?? $fieldName }}
-	</x-narsil::blocks.label.label-root>
-	@if ($fieldType === 'textarea' || $fieldType === 'rich-text')
-		<textarea
-		 @required($fieldData['required'] ?? false)
-		 class="border-border bg-background text-foreground rounded-md border p-2"
-		 name="{{ $fieldName }}"
-		 placeholder="{{ $fieldInput['placeholder'] ?? '' }}"
+	@if ($fieldType === 'switch')
+		<x-narsil::blocks.switch.switch-root
+			:checked="$fieldInput['defaultValue'] ?? false"
+			:name="$fieldName"
+			:required="$isRequired"
+			:value="$fieldInput['value'] ?? '1'"
+			class="flex-row-reverse items-center justify-end gap-2"
 		>
-    {{ $fieldInput['defaultValue'] ?? '' }}
-    </textarea>
-	@elseif ($fieldType === 'select')
-		<select
-			@required($fieldData['required'] ?? false)
-			class="border-border bg-background text-foreground rounded-md border p-2"
-			name="{{ $fieldName }}"
-		>
-			<option
-				value=""
-			>
-				{{ $fieldInput['placeholder'] ?? '' }}
-			</option>
-			@foreach ($fieldOptions as $option)
-				<option
-					value="{{ $option['value'] ?? '' }}"
-				>
-					{{ $option['label'] ?? '' }}
-				</option>
-			@endforeach
-		</select>
-	@elseif (in_array($fieldType, ['checkbox', 'switch'], true))
-		<input
-			@checked($fieldInput['defaultValue'] ?? false)
-			name="{{ $fieldName }}"
-			type="checkbox"
-			value="1"
-		>
+			<span>
+				{{ $label }}
+			</span>
+			@if ($isRequired)
+				<x-narsil::ui.label.label-required />
+			@endif
+		</x-narsil::blocks.switch.switch-root>
 	@else
-		<input
-			@required($fieldData['required'] ?? false)
-			class="border-border bg-background text-foreground rounded-md border p-2"
-			name="{{ $fieldName }}"
-			type="{{ $htmlType }}"
-			value="{{ $fieldInput['defaultValue'] ?? '' }}"
+		<x-narsil::blocks.label.label-root
+			:for="$fieldName"
+			:required="$isRequired"
 		>
+			{{ $label }}
+		</x-narsil::blocks.label.label-root>
+		@if (in_array($fieldType, ['textarea', 'rich-text'], true))
+			<x-narsil::ui.textarea.textarea-root
+				:required="$isRequired"
+				id="{{ $fieldName }}"
+				name="{{ $fieldName }}"
+				placeholder="{{ $fieldInput['placeholder'] ?? '' }}"
+			>
+				{{ $fieldInput['defaultValue'] ?? '' }}
+			</x-narsil::ui.textarea.textarea-root>
+		@endif
+		@if ($fieldType === 'select')
+			<x-narsil::blocks.select.select-root
+				:id="$fieldName"
+				:name="$fieldName"
+				:options="$fieldOptions"
+				:placeholder="$fieldInput['placeholder'] ?? null"
+				:required="$isRequired"
+				:value="$fieldInput['defaultValue'] ?? ''"
+			/>
+		@endif
+		@if ($fieldType === 'checkbox')
+			<x-narsil::blocks.checkbox.checkbox-root
+				:checked="$fieldInput['defaultValue'] ?? false"
+				:id="$fieldName"
+				:name="$fieldName"
+				:value="$fieldInput['value'] ?? '1'"
+			/>
+		@endif
+		@if (!in_array($fieldType, ['textarea', 'rich-text', 'select', 'checkbox'], true))
+			<x-narsil::ui.input.input-root
+				:required="$isRequired"
+				id="{{ $fieldName }}"
+				name="{{ $fieldName }}"
+				placeholder="{{ $fieldInput['placeholder'] ?? '' }}"
+				type="{{ $htmlType }}"
+				value="{{ $fieldInput['defaultValue'] ?? '' }}"
+			/>
+		@endif
 	@endif
-</label>
+</div>

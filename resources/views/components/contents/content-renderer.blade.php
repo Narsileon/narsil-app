@@ -37,5 +37,42 @@
 			:padding-top="$paddingTop"
 			{{ $attributes->twMerge() }}
 		/>
+	@elseif ($contentView === 'components.contents.headline.headline-root')
+		<x-contents.headline.headline-root
+			:content-data="$contentData"
+			:node-id="$nodeId"
+			:padding-bottom="$paddingBottom"
+			:padding-top="$paddingTop"
+			{{ $attributes->twMerge() }}
+		/>
+	@elseif ($contentView === 'components.contents.media.media-root')
+		<x-contents.media.media-root
+			:content-data="$contentData"
+			:node-id="$nodeId"
+			{{ $attributes->twMerge() }}
+		/>
+	@elseif ($contentView === 'components.contents.text.text-root')
+		<x-contents.text.text-root
+			:content-data="$contentData"
+			:node-id="$nodeId"
+			:padding-bottom="$paddingBottom"
+			:padding-top="$paddingTop"
+			{{ $attributes->twMerge() }}
+		/>
+	@elseif ($contentView === 'components.contents.navigation.navigation-root')
+		<x-contents.navigation.navigation-root
+			:node-id="$nodeId"
+			:padding-bottom="$paddingBottom"
+			:padding-top="$paddingTop"
+			:pages="$pages"
+		/>
+	@elseif ($contentView === 'components.contents.text-media.text-media-root')
+		<x-contents.text-media.text-media-root
+			:content-data="$contentData"
+			:node-id="$nodeId"
+			:padding-bottom="$paddingBottom"
+			:padding-top="$paddingTop"
+			{{ $attributes->twMerge() }}
+		/>
 	@endif
 @endif

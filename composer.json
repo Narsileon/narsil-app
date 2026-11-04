@@ -30,6 +30,11 @@
             "url": "../narsil-cms-form/"
         },
         {
+            "name": "narsil/demo",
+            "type": "path",
+            "url": "../narsil-demo/"
+        },
+        {
             "name": "narsil/skills",
             "type": "path",
             "url": "../narsil-skills/"
@@ -45,6 +50,7 @@
     "require-dev": {
         "fakerphp/faker": "^1.24",
         "laravel/pail": "^1.2",
+        "narsil/demo": "dev-main",
         "narsil/skills": "dev-main",
         "nunomaduro/collision": "^8.9"
     },

@@ -84,6 +84,8 @@ final class FormField extends Component
         $this->fieldOptions = $fieldOptions;
         $this->fieldType = $type;
         $this->htmlType = $htmlType;
+        $this->isRequired = (bool) ($field['required'] ?? false);
+        $this->label = $field['label'] ?? $fieldName;
     }
 
     #endregion
@@ -119,6 +121,16 @@ final class FormField extends Component
      * @var string
      */
     public readonly string $htmlType;
+
+    /**
+     * @var boolean
+     */
+    public readonly bool $isRequired;
+
+    /**
+     * @var mixed
+     */
+    public readonly mixed $label;
 
     #endregion
 

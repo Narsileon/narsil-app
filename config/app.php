@@ -2,6 +2,12 @@
 
 declare(strict_types=1);
 
+#region USE
+
+use Narsil\Base\Enums\LocaleEnum;
+
+#endregion
+
 return [
 
     /*
@@ -80,9 +86,9 @@ return [
     |
     */
 
-    'locale' => env('APP_LOCALE', 'en'),
+    'locale' => env('APP_LOCALE', LocaleEnum::ENGLISH->value),
 
-    'fallback_locale' => env('APP_FALLBACK_LOCALE', 'en'),
+    'fallback_locale' => env('APP_FALLBACK_LOCALE', LocaleEnum::ENGLISH->value),
 
     'faker_locale' => env('APP_FAKER_LOCALE', 'en_US'),
 

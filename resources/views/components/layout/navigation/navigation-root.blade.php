@@ -8,14 +8,9 @@
 		class="flex-col items-stretch gap-4 font-bold md:flex-row md:items-center lg:gap-8"
 	>
 		@foreach ($items as $item)
-			<x-narsil::ui.navigation-menu.navigation-menu-item>
-				<x-narsil::ui.navigation-menu.navigation-menu-link
-					:data-active="str_starts_with(request()->url(), $item['url']) ? 'true' : null"
-					:href="$item['url']"
-				>
-					{{ $item['title'] }}
-				</x-narsil::ui.navigation-menu.navigation-menu-link>
-			</x-narsil::ui.navigation-menu.navigation-menu-item>
+			<x-layout.navigation.navigation-item
+				:item="$item"
+			/>
 		@endforeach
 	</x-narsil::ui.navigation-menu.navigation-menu-list>
 </x-narsil::ui.navigation-menu.navigation-menu-root>

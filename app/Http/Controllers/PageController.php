@@ -9,14 +9,17 @@ namespace App\Http\Controllers;
 use Illuminate\Contracts\View\View;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
-use Narsil\Base\Narsil;
+use Illuminate\Support\Facades\App;
+use Illuminate\Support\Facades\Gate;
+use Narsil\Base\Enums\AbilityEnum;
 use Narsil\Cms\Http\Resources\Frontend\FooterResource;
 use Narsil\Cms\Http\Resources\Frontend\HeaderResource;
 use Narsil\Cms\Http\Resources\Frontend\NavigationResource;
 use Narsil\Cms\Http\Resources\Frontend\SitePageResource;
+use Narsil\Cms\Models\Pages\Page;
 use Narsil\Cms\Models\Sites\Site;
 use Narsil\Cms\Models\Sites\SitePage;
-use Narsil\Cms\Services\PageService;
+use Narsil\Cms\Services\PageResolver;
 use Narsil\Cms\Services\RedirectService;
 use Narsil\Cms\Support\Tree;
 
@@ -40,7 +43,7 @@ class PageController extends Controller
             return $redirect;
         }
 
-        $sitePage = PageService::resolvePage($request, $this->getPreviewLocale($request));
+        $sitePage = PageResolver::resolvePage($request);
 
         $data = [
             'editorMode' => $request->boolean('_editor'),
@@ -71,24 +74,6 @@ class PageController extends Controller
     }
 
     /**
-     * @param Request $request
-     *
-     * @return string|null
-     */
-    private function getPreviewLocale(Request $request): ?string
-    {
-        $language = $request->query('_preview_language');
-        $locale = null;
-
-        if (is_string($language) && in_array($language, app(Narsil::class)->getLocales(), true))
-        {
-            $locale = $language;
-        }
-
-        return $locale;
-    }
-
-    /**
      * @param SitePage $sitePage
      * @param Request $request
      *
@@ -108,9 +93,30 @@ class PageController extends Controller
      */
     private function navigationMenu(SitePage $sitePage, Request $request): array
     {
-        $pages = ($sitePage->{SitePage::RELATION_SITE})->{Site::RELATION_PAGES};
+        $pages = ($sitePage->{SitePage::RELATION_SITE})->{Site::RELATION_SITE_PAGES};
 
-        $tree = new Tree($pages->where(SitePage::SHOW_IN_MENU, true))
+        $editorPreview = App::environment('local') && $request->boolean('_editor');
+
+        if ($editorPreview)
+        {
+            $pages->each(function (SitePage $page): void
+            {
+                $page->previewRevision = Gate::allows(AbilityEnum::UPDATE, $page);
+            });
+        }
+
+        $visiblePages = $pages->filter(function (SitePage $page) use ($editorPreview): bool
+        {
+            $revision = $page->revision($editorPreview && $page->previewRevision);
+            $hasPublicUrl = $page->urls->isNotEmpty();
+            $hasAuthorizedPreview = $editorPreview && $page->previewRevision && $revision !== null;
+
+            return $revision !== null
+                && $revision->{Page::SHOW_IN_MENU}
+                && ($hasPublicUrl || $hasAuthorizedPreview);
+        });
+
+        $tree = new Tree($visiblePages)
             ->getNestedTree();
 
         return $tree->map(function (SitePage $sitePage) use ($request): array

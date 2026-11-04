@@ -8,6 +8,8 @@ namespace App\View\Components\Blocks\LanguageSwitcher;
 
 use Illuminate\Contracts\View\View;
 use Illuminate\View\Component;
+use Narsil\Cms\Models\Hosts\HostLocaleLanguage;
+use Narsil\Cms\Models\Sites\SitePage;
 
 #endregion
 
@@ -27,6 +29,8 @@ final class LanguageSwitcherRoot extends Component
     ) {
         $this->page = $page;
         $this->session = $session;
+
+        $this->displayLanguage = $this->getDisplayLanguage();
     }
 
     #endregion
@@ -37,6 +41,11 @@ final class LanguageSwitcherRoot extends Component
      * @var array<string,mixed>
      */
     public readonly array $page;
+
+    /**
+     * @var string
+     */
+    public readonly string $displayLanguage;
 
     /**
      * @var array<string,string|null>
@@ -53,6 +62,29 @@ final class LanguageSwitcherRoot extends Component
     public function render(): View
     {
         return view('components.blocks.language-switcher.language-switcher-root');
+    }
+
+    #endregion
+
+    #region PRIVATE METHODS
+
+    /**
+     * @return string
+     */
+    private function getDisplayLanguage(): string
+    {
+        $urls = collect($this->page[SitePage::RELATION_URLS] ?? []);
+
+        $locale = $this->session['locale'] ?? null;
+
+        $currentUrl = $urls
+            ->firstWhere(HostLocaleLanguage::LANGUAGE, $locale) ?? $urls->first();
+
+        return (string) data_get(
+            $currentUrl,
+            HostLocaleLanguage::ATTRIBUTE_DISPLAY_LANGUAGE,
+            $locale ?? '',
+        );
     }
 
     #endregion

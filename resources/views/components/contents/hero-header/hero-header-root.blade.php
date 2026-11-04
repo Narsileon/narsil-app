@@ -17,22 +17,27 @@
 	    ]) }}
 	data-narsil-node="{{ $nodeId }}"
 >
-	<x-narsil::ui.heading.heading-root
+	<x-blocks.headline.headline-root
+		:subtitle="$contentData['headline']['subtitle'] ?? null"
 		:variant="$contentData['headline']['style'] ?? 'h1'"
 		level="h1"
 	>
 		{{ $contentData['headline']['title'] ?? '' }}
-	</x-narsil::ui.heading.heading-root>
-	<div>
-		{!! $contentData['excerpt'] ?? '' !!}
-	</div>
-	<div
-		class="flex w-full flex-wrap items-center justify-center gap-4"
-	>
-		@foreach ($contentData['buttons'] ?? [] as $button)
-			<x-contents.content-renderer
-				:content="$button"
-			/>
-		@endforeach
-	</div>
+	</x-blocks.headline.headline-root>
+	@if (filled($contentData['excerpt'] ?? null))
+		<x-narsil::ui.rich-text.rich-text-root
+			:html="$contentData['excerpt']"
+		/>
+	@endif
+	@if (filled($contentData['buttons'] ?? null))
+		<div
+			class="flex w-full flex-wrap items-center justify-center gap-4"
+		>
+			@foreach ($contentData['buttons'] as $button)
+				<x-contents.content-renderer
+					:content="$button"
+				/>
+			@endforeach
+		</div>
+	@endif
 </x-narsil::ui.container.container-root>

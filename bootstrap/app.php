@@ -8,7 +8,7 @@ use Illuminate\Console\Scheduling\Schedule;
 use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;
 use Illuminate\Http\Request;
-use Narsil\Cms\Jobs\PublishCollectionsJob;
+use Narsil\Cms\Jobs\PublishPagesJob;
 use Symfony\Component\HttpFoundation\Response;
 
 #endregion
@@ -23,7 +23,7 @@ return Application::configure(basePath: dirname(__DIR__))
     ->withSchedule(function (Schedule $schedule)
     {
         $schedule
-            ->job(new PublishCollectionsJob())
+            ->job(new PublishPagesJob())
             ->hourly()
             ->withoutOverlapping();
     })

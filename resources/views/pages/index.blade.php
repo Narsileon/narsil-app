@@ -9,6 +9,27 @@
 		name="description"
 	>
 	<meta
+		content="{{ $page['robots'] }}"
+		name="robots"
+	>
+	@if (filled($page['canonical_url'] ?? null))
+		<link
+			href="{{ $page['canonical_url'] }}"
+			rel="canonical"
+		>
+		<meta
+			content="{{ $page['canonical_url'] }}"
+			property="og:url"
+		>
+	@endif
+	@foreach ($page['alternate_urls'] ?? [] as $alternate)
+		<link
+			href="{{ $alternate['url'] }}"
+			hreflang="{{ $alternate['language'] }}"
+			rel="alternate"
+		>
+	@endforeach
+	<meta
 		content="{{ $page['open_graph_type'] ?: 'website' }}"
 		property="og:type"
 	>
@@ -26,6 +47,26 @@
 		<meta
 			content="{{ $page['open_graph_description'] ?: $page['meta_description'] }}"
 			property="og:description"
+		>
+	@endif
+	<meta
+		content="{{ $page['open_graph_image'] ? 'summary_large_image' : 'summary' }}"
+		name="twitter:card"
+	>
+	<meta
+		content="{{ $page['open_graph_title'] ?: $page['title'] }}"
+		name="twitter:title"
+	>
+	@if ($page['open_graph_description'] || $page['meta_description'])
+		<meta
+			content="{{ $page['open_graph_description'] ?: $page['meta_description'] }}"
+			name="twitter:description"
+		>
+	@endif
+	@if ($page['open_graph_image'])
+		<meta
+			content="{{ $page['open_graph_image'] }}"
+			name="twitter:image"
 		>
 	@endif
 	<x-narsil-cms::blocks.organization-schema.organization-schema-root
@@ -53,12 +94,10 @@
 		/>
 	</x-layout.header.header-root>
 	<main
-		class="bg-background text-foreground flex h-fit min-h-svh flex-col items-center justify-center"
+		class="bg-background text-foreground h-fit min-h-svh"
 	>
-		<div
-			class="w-full"
-		>
-			@foreach ($page['data'] ?? [] as $element)
+		@if (filled($page['data'] ?? null))
+			@foreach ($page['data'] as $element)
 				@if (is_array($element) && array_is_list($element))
 					@foreach ($element as $content)
 						<x-contents.content-renderer
@@ -71,7 +110,7 @@
 					/>
 				@endif
 			@endforeach
-		</div>
+		@endif
 	</main>
 	<x-layout.footer.footer-root
 		:footer="$footer"

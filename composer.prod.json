@@ -28,6 +28,11 @@
             "name": "narsil/cms-form",
             "type": "vcs",
             "url": "git@github.com:Narsileon/narsil-cms-form.git"
+        },
+        {
+            "name": "narsil/demo",
+            "type": "vcs",
+            "url": "https://github.com/Narsileon/narsil-demo.git"
         }
     ],
     "require": {
@@ -41,6 +46,7 @@
     "require-dev": {
         "fakerphp/faker": "^1.24",
         "laravel/pail": "^1.2",
+        "narsil/demo": "dev-main",
         "nunomaduro/collision": "^8.9"
     },
     "autoload": {

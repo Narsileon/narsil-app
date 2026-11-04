@@ -1,4 +1,6 @@
 @php
+	use Illuminate\Support\Js;
+
 	$containerPadding = match (true) {
 	    $paddingTop === 'lg' || $paddingBottom === 'lg'
 	        => 'pt-16 pb-16 md:pt-24 md:pb-24 lg:pt-32 lg:pb-32 xl:pt-40 xl:pb-40',
@@ -16,7 +18,7 @@
 	data-narsil-node="{{ $nodeId }}"
 	x-data="{
     step: 0,
-    submitted: {{ Illuminate\Support\Js::from($submitted) }},
+    submitted: {{ Js::from($submitted) }},
     submitting: false,
     validateStep(stepIndex = this.step, report = true) {
         const stepElement = Array.from(this.$refs.form.querySelectorAll('[data-form-step]')).find((element) => element.dataset.formStep === String(stepIndex));

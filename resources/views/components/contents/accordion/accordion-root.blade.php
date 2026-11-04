@@ -37,11 +37,10 @@
 				<x-narsil::ui.accordion.accordion-panel
 					:value="$index"
 				>
-					<div
-						class="prose [&_a]:underline-offset-3 [&_a]:hover:text-foreground [&_a]:underline [&_p:not(:last-child)]:mb-4"
-					>
-						{!! $item['children']['content'] !!}
-					</div>
+					<x-narsil::ui.rich-text.rich-text-root
+						:html="$item['children']['content']"
+						class="[&_a]:hover:text-foreground"
+					/>
 				</x-narsil::ui.accordion.accordion-panel>
 			</x-narsil::ui.accordion.accordion-item>
 		@endforeach

@@ -1,3 +1,7 @@
+@php
+	use Illuminate\Support\Str;
+@endphp
+
 <footer
 	{{ $attributes->twMerge(
 	        'bg-layout text-layout-foreground mx-auto flex w-full flex-col gap-6 p-4 md:gap-8 md:px-4 lg:gap-10 lg:px-14 xl:px-20',
@@ -40,7 +44,7 @@
 						{{ $footer['email'] }}
 					</x-narsil::ui.link.link-root>
 					<x-narsil::ui.link.link-root
-						:href="'tel:' . \Illuminate\Support\Str::replaceMatches('/\s+/', '', $footer['phone'] ?? '')"
+						:href="'tel:' . Str::replaceMatches('/\s+/', '', $footer['phone'] ?? '')"
 					>
 						{{ $footer['phone'] }}
 					</x-narsil::ui.link.link-root>
@@ -50,20 +54,22 @@
 		<div
 			class="flex flex-row justify-between gap-6 sm:flex-col-reverse md:gap-8 lg:gap-10"
 		>
-			<div
-				class="flex justify-end gap-6"
-			>
-				@foreach ($footer['social_media'] as $social)
-					<x-ui.social-media.social-media-root
-						:label="$social['label']"
-						:url="$social['url']"
-					>
-						<x-narsil::ui.icon.icon-root
-							:name="$social['icon']"
-						/>
-					</x-ui.social-media.social-media-root>
-				@endforeach
-			</div>
+			@if (filled($footer['social_media'] ?? null))
+				<div
+					class="flex justify-end gap-6"
+				>
+					@foreach ($footer['social_media'] as $social)
+						<x-ui.social-media.social-media-root
+							:label="$social['label']"
+							:url="$social['url']"
+						>
+							<x-narsil::ui.icon.icon-root
+								:name="$social['icon']"
+							/>
+						</x-ui.social-media.social-media-root>
+					@endforeach
+				</div>
+			@endif
 			<x-blocks.language-switcher.language-switcher-root
 				:page="$page"
 				:session="$session"
@@ -77,17 +83,19 @@
 			:copyright="$footer['copyright']"
 			:organization="$footer['organization']"
 		/>
-		<nav
-			class="flex gap-4 text-sm"
-			data-slot="footer-legal-nav"
-		>
-			@foreach ($footer['links'] as $link)
-				<x-narsil::ui.link.link-root
-					:href="$link['url']"
-				>
-					{{ $link['label'] }}
-				</x-narsil::ui.link.link-root>
-			@endforeach
-		</nav>
+		@if (filled($footer['links'] ?? null))
+			<nav
+				class="flex gap-4 text-sm"
+				data-slot="footer-legal-nav"
+			>
+				@foreach ($footer['links'] as $link)
+					<x-narsil::ui.link.link-root
+						:href="$link['url']"
+					>
+						{{ $link['label'] }}
+					</x-narsil::ui.link.link-root>
+				@endforeach
+			</nav>
+		@endif
 	</div>
 </footer>
