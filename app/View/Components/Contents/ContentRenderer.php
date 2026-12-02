@@ -7,6 +7,7 @@ namespace App\View\Components\Contents;
 #region USE
 
 use Illuminate\View\Component;
+use Narsil\Base\Narsil;
 
 #endregion
 
@@ -22,6 +23,7 @@ final class ContentRenderer extends Component
     public function __construct(array $content)
     {
         $handle = $content['handle'] ?? null;
+        $this->registeredComponent = app(Narsil::class)->contentComponents()[$handle] ?? null;
 
         $this->contentView = match ($handle)
         {
@@ -66,6 +68,11 @@ final class ContentRenderer extends Component
      * @var string|null
      */
     public readonly ?string $nodeId;
+
+    /**
+     * @var string|null
+     */
+    public readonly ?string $registeredComponent;
 
     /**
      * @var string

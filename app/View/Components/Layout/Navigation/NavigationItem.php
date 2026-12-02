@@ -7,6 +7,7 @@ namespace App\View\Components\Layout\Navigation;
 #region USE
 
 use Illuminate\Contracts\View\View;
+use Illuminate\Support\Str;
 use Illuminate\View\Component;
 
 #endregion
@@ -25,7 +26,7 @@ final class NavigationItem extends Component
     {
         $url = $item['url'] ?? null;
 
-        $this->active = is_string($url) && str_starts_with(request()->url(), $url);
+        $this->active = is_string($url) && ($url === '' || Str::startsWith(request()->url(), $url));
         $this->children = is_array($item['children'] ?? null) ? $item['children'] : [];
         $this->nested = $nested;
         $this->title = is_string($item['title'] ?? null) ? $item['title'] : '';

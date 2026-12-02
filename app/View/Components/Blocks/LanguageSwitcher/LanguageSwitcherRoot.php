@@ -7,6 +7,7 @@ namespace App\View\Components\Blocks\LanguageSwitcher;
 #region USE
 
 use Illuminate\Contracts\View\View;
+use Illuminate\Support\Arr;
 use Illuminate\View\Component;
 use Narsil\Cms\Models\Hosts\HostLocaleLanguage;
 use Narsil\Cms\Models\Sites\SitePage;
@@ -80,8 +81,8 @@ final class LanguageSwitcherRoot extends Component
         $currentUrl = $urls
             ->firstWhere(HostLocaleLanguage::LANGUAGE, $locale) ?? $urls->first();
 
-        return (string) data_get(
-            $currentUrl,
+        return (string) Arr::get(
+            Arr::accessible($currentUrl) ? $currentUrl : (array) $currentUrl,
             HostLocaleLanguage::ATTRIBUTE_DISPLAY_LANGUAGE,
             $locale ?? '',
         );

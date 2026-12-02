@@ -1,101 +1,103 @@
 {
-    "$schema": "https://getcomposer.org/schema.json",
-    "name": "narsil/app",
-    "type": "library",
-    "description": "Headless CMS based on Laravel, Blade, and Livewire",
-    "keywords": [
-        "base-ui",
-        "cms",
-        "laravel",
-        "narsil",
-        "livewire",
-        "tailwind",
-        "vite"
+  "$schema": "https://getcomposer.org/schema.json",
+  "name": "narsil/app",
+  "type": "library",
+  "keywords": [
+    "alpine",
+    "blade",
+    "laravel",
+    "livewire",
+    "tailwind"
+  ],
+  "license": "proprietary",
+  "repositories": [
+    {
+      "name": "narsil/base",
+      "type": "path",
+      "url": "../narsil-base/"
+    },
+    {
+      "name": "narsil/cms",
+      "type": "path",
+      "url": "../narsil-cms/"
+    },
+    {
+      "name": "narsil/cms-form",
+      "type": "path",
+      "url": "../narsil-cms-form/"
+    },
+    {
+      "name": "narsil/demo",
+      "type": "path",
+      "url": "../narsil-demo/"
+    },
+    {
+      "name": "narsil/pim",
+      "type": "path",
+      "url": "../narsil-pim/"
+    },
+    {
+      "name": "narsil/skills",
+      "type": "path",
+      "url": "../narsil-skills/"
+    }
+  ],
+  "require": {
+    "laravel/nightwatch": "^1.30",
+    "livewire/livewire": "^4.0",
+    "narsil/base": "dev-main",
+    "narsil/cms": "dev-main",
+    "narsil/cms-form": "dev-main",
+    "narsil/demo": "dev-main",
+    "narsil/pim": "dev-main"
+  },
+  "require-dev": {
+    "fakerphp/faker": "^1.24",
+    "laravel/pail": "^1.2",
+    "narsil/skills": "dev-main",
+    "nunomaduro/collision": "^8.9"
+  },
+  "autoload": {
+    "psr-4": {
+      "App\\": "app/",
+      "Database\\Factories\\": "database/factories/",
+      "Database\\Seeders\\": "database/seeders/"
+    }
+  },
+  "scripts": {
+    "post-autoload-dump": [
+      "Illuminate\\Foundation\\ComposerScripts::postAutoloadDump",
+      "@php artisan package:discover --ansi"
     ],
-    "license": "proprietary",
-    "repositories": [
-        {
-            "name": "narsil/base",
-            "type": "path",
-            "url": "../narsil-base/"
-        },
-        {
-            "name": "narsil/cms",
-            "type": "path",
-            "url": "../narsil-cms/"
-        },
-        {
-            "name": "narsil/cms-form",
-            "type": "path",
-            "url": "../narsil-cms-form/"
-        },
-        {
-            "name": "narsil/demo",
-            "type": "path",
-            "url": "../narsil-demo/"
-        },
-        {
-            "name": "narsil/skills",
-            "type": "path",
-            "url": "../narsil-skills/"
-        }
+    "post-update-cmd": [
+      "@php artisan vendor:publish --tag=laravel-assets --ansi --force"
     ],
-    "require": {
-        "laravel/nightwatch": "^1.30",
-        "livewire/livewire": "^4.0",
-        "narsil/base": "dev-main",
-        "narsil/cms": "dev-main",
-        "narsil/cms-form": "dev-main"
-    },
-    "require-dev": {
-        "fakerphp/faker": "^1.24",
-        "laravel/pail": "^1.2",
-        "narsil/demo": "dev-main",
-        "narsil/skills": "dev-main",
-        "nunomaduro/collision": "^8.9"
-    },
-    "autoload": {
-        "psr-4": {
-            "App\\": "app/",
-            "Database\\Factories\\": "database/factories/",
-            "Database\\Seeders\\": "database/seeders/"
-        }
-    },
-    "scripts": {
-        "post-autoload-dump": [
-            "Illuminate\\Foundation\\ComposerScripts::postAutoloadDump",
-            "@php artisan package:discover --ansi"
-        ],
-        "post-update-cmd": [
-            "@php artisan vendor:publish --tag=laravel-assets --ansi --force"
-        ],
-        "post-root-package-install": [
-            "@php -r \"file_exists('.env') || copy('.env.example', '.env');\""
-        ],
-        "post-create-project-cmd": [
-            "@php artisan key:generate --ansi",
-            "@php -r \"file_exists('database/database.sqlite') || touch('database/database.sqlite');\"",
-            "@php artisan migrate --graceful --ansi"
-        ],
-        "dev": [
-            "Composer\\Config::disableProcessTimeout",
-            "npx concurrently -c \"#93c5fd,#c4b5fd,#fb7185,#fdba74\" \"php artisan serve\" \"php artisan queue:listen --tries=1\" \"php artisan pail --timeout=0\" \"npm run dev\" --names=server,queue,logs,vite"
-        ]
-    },
-    "extra": {
-        "laravel": {
-            "dont-discover": []
-        }
-    },
-    "config": {
-        "optimize-autoloader": true,
-        "preferred-install": "dist",
-        "sort-packages": true,
-        "allow-plugins": {
-            "pestphp/pest-plugin": true,
-            "php-http/discovery": true
-        }
-    },
-    "minimum-stability": "dev",
-    "prefer-stable": true
+    "post-root-package-install": [
+      "@php -r \"file_exists('.env') || copy('.env.example', '.env');\""
+    ],
+    "post-create-project-cmd": [
+      "@php artisan key:generate --ansi",
+      "@php -r \"file_exists('database/database.sqlite') || touch('database/database.sqlite');\"",
+      "@php artisan migrate --graceful --ansi"
+    ],
+    "dev": [
+      "Composer\\Config::disableProcessTimeout",
+      "npx concurrently -c \"#93c5fd,#c4b5fd,#fb7185,#fdba74\" \"php artisan serve\" \"php artisan queue:listen --tries=1\" \"php artisan pail --timeout=0\" \"npm run dev\" --names=server,queue,logs,vite"
+    ]
+  },
+  "extra": {
+    "laravel": {
+      "dont-discover": []
+    }
+  },
+  "config": {
+    "optimize-autoloader": true,
+    "preferred-install": "dist",
+    "sort-packages": true,
+    "allow-plugins": {
+      "php-http/discovery": true
+    }
+  },
+  "minimum-stability": "dev",
+  "prefer-stable": true
 }

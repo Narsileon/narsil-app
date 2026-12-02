@@ -1,5 +1,12 @@
-@if ($contentView)
-	@if ($contentView === 'components.contents.accordion.accordion-root')
+@if ($registeredComponent)
+    <x-dynamic-component
+        :component="$registeredComponent"
+        :content-data="$contentData"
+        :node-id="$nodeId"
+        {{ $attributes->twMerge() }}
+    />
+@elseif ($contentView)
+    @if ($contentView === 'components.contents.accordion.accordion-root')
 		<x-contents.accordion.accordion-root
 			:content-data="$contentData"
 			:node-id="$nodeId"

@@ -12,6 +12,7 @@ use Narsil\Base\Enums\LocaleEnum;
 use Narsil\Base\Narsil;
 use Narsil\Cms\Form\ServiceProvider as CmsFormServiceProvider;
 use Narsil\Cms\ServiceProvider as CmsServiceProvider;
+use Narsil\Pim\ServiceProvider as PimServiceProvider;
 
 #endregion
 
@@ -45,6 +46,7 @@ final class AppServiceProvider extends ServiceProvider
             ->plugins([
                 CmsServiceProvider::class,
                 CmsFormServiceProvider::class,
+                PimServiceProvider::class,
             ]);
     }
 

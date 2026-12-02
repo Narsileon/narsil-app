@@ -5,4 +5,5 @@ services:
       - ../../narsil-cms:/var/www/narsil-cms/
       - ../../narsil-cms-form:/var/www/narsil-cms-form/
       - ../../narsil-demo:/var/www/narsil-demo/
+      - ../../narsil-pim:/var/www/narsil-pim/
       - ../../narsil-skills:/var/www/narsil-skills/

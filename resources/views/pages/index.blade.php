@@ -1,3 +1,13 @@
+@php
+
+	#region USE
+
+	use Illuminate\Support\Arr;
+
+	#endregion
+
+@endphp
+
 @extends('layouts.frontend')
 
 @section('head')
@@ -98,7 +108,7 @@
 	>
 		@if (filled($page['data'] ?? null))
 			@foreach ($page['data'] as $element)
-				@if (is_array($element) && array_is_list($element))
+				@if (is_array($element) && Arr::isList($element))
 					@foreach ($element as $content)
 						<x-contents.content-renderer
 							:content="$content"

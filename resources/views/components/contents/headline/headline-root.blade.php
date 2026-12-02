@@ -1,4 +1,14 @@
 @php
+
+	#region USE
+
+	use Illuminate\Support\Arr;
+
+	#endregion
+
+@endphp
+
+@php
 	$paddingClasses = [
 	    'bottom' => match ($paddingBottom) {
 	        'lg' => 'pb-16 md:pb-24 lg:pb-32 xl:pb-40',
@@ -16,7 +26,7 @@
 @endphp
 
 <x-narsil::ui.container.container-root
-	{{ $attributes->twMerge(implode(' ', $paddingClasses))->merge([
+	{{ $attributes->twMerge(Arr::join($paddingClasses, ' '))->merge([
 	    'data-narsil-node' => $nodeId,
 	    'data-slot' => 'headline-root',
 	]) }}

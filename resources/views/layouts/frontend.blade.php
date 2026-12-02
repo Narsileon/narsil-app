@@ -1,8 +1,18 @@
+@php
+
+	#region USE
+
+	use Illuminate\Support\Str;
+
+	#endregion
+
+@endphp
+
 <!DOCTYPE
 	html
 >
 <html
-	lang="{{ str_replace('_', '-', app()->getLocale()) }}"
+	lang="{{ Str::replace('_', '-', app()->getLocale()) }}"
 >
 
 <head>

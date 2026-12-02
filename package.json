@@ -2,10 +2,12 @@
   "$schema": "https://json.schemastore.org/package.json",
   "type": "module",
   "private": true,
+  "license": "SEE LICENSE IN LICENSE.md",
   "workspaces": [
     "vendor/narsil/base",
     "vendor/narsil/cms",
-    "vendor/narsil/cms-form"
+    "vendor/narsil/cms-form",
+    "vendor/narsil/pim"
   ],
   "scripts": {
     "build": "vite build",
