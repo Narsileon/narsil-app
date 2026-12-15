@@ -6,38 +6,20 @@
   "license": "proprietary",
   "repositories": [
     {
-      "name": "narsil/base",
+      "name": "narsil/dxd",
       "type": "vcs",
-      "url": "git@github.com:Narsileon/narsil-base.git"
-    },
-    {
-      "name": "narsil/cms",
-      "type": "vcs",
-      "url": "git@github.com:Narsileon/narsil-cms.git"
-    },
-    {
-      "name": "narsil/cms-form",
-      "type": "vcs",
-      "url": "git@github.com:Narsileon/narsil-cms-form.git"
+      "url": "git@github.com:Narsileon/narsil-dxd.git"
     },
     {
       "name": "narsil/demo",
       "type": "vcs",
       "url": "git@github.com:Narsileon/narsil-demo.git"
-    },
-    {
-      "name": "narsil/pim",
-      "type": "vcs",
-      "url": "git@github.com:Narsileon/narsil-pim.git"
     }
   ],
   "require": {
     "laravel/nightwatch": "^1.30",
-    "narsil/base": "dev-main",
-    "narsil/cms": "dev-main",
-    "narsil/cms-form": "dev-main",
+    "narsil/dxd": "dev-main",
     "narsil/demo": "dev-main",
-    "narsil/pim": "dev-main",
     "spatie/laravel-data": "^4.23",
     "spatie/laravel-typescript-transformer": "^3.3"
   },

@@ -6,7 +6,7 @@ const eslintConfig = [
     ignores: ["vendor/**/*.d.ts"],
   },
   {
-    files: ["resources/js/**/*.ts", "vendor/narsil/cms/resources/js/**/*.ts"],
+    files: ["resources/js/**/*.ts", "vendor/narsil/dxd/resources/js/**/*.ts"],
     languageOptions: {
       parser: tsParser,
       parserOptions: {

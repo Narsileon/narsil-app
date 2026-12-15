@@ -83,7 +83,7 @@
 		x-if="submitted"
 	>
 		<p>
-			{{ __('narsil-cms-form::ui.submited') }}
+			{{ __('narsil::ui.submited') }}
 		</p>
 	</template>
 	<form
@@ -157,7 +157,7 @@
 							type="submit"
 							x-bind:disabled="submitting"
 						>
-							{{ __('narsil-cms-form::ui.submit') }}
+							{{ __('narsil::ui.submit') }}
 						</x-narsil::ui.button.button-root>
 					@endif
 					@if ($stepIndex > 0)

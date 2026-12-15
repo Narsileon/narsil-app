@@ -12,29 +12,14 @@
   "license": "proprietary",
   "repositories": [
     {
-      "name": "narsil/base",
+      "name": "narsil/dxd",
       "type": "path",
-      "url": "../narsil-base/"
-    },
-    {
-      "name": "narsil/cms",
-      "type": "path",
-      "url": "../narsil-cms/"
-    },
-    {
-      "name": "narsil/cms-form",
-      "type": "path",
-      "url": "../narsil-cms-form/"
+      "url": "../narsil-dxd/"
     },
     {
       "name": "narsil/demo",
       "type": "path",
       "url": "../narsil-demo/"
-    },
-    {
-      "name": "narsil/pim",
-      "type": "path",
-      "url": "../narsil-pim/"
     },
     {
       "name": "narsil/skills",
@@ -45,11 +30,8 @@
   "require": {
     "laravel/nightwatch": "^1.30",
     "livewire/livewire": "^4.0",
-    "narsil/base": "dev-main",
-    "narsil/cms": "dev-main",
-    "narsil/cms-form": "dev-main",
-    "narsil/demo": "dev-main",
-    "narsil/pim": "dev-main"
+    "narsil/dxd": "dev-main",
+    "narsil/demo": "dev-main"
   },
   "require-dev": {
     "fakerphp/faker": "^1.24",

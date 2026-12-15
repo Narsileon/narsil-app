@@ -10,8 +10,7 @@
         "noFallthroughCasesInSwitch": true,
         "paths": {
             "@/*": ["./resources/js/*"],
-            "@narsil-cms/*": ["./vendor/narsil/cms/resources/js/*"],
-            "@narsil-ui/*": ["./vendor/narsil/base/resources/js/*"]
+            "@narsil-ui/*": ["./vendor/narsil/dxd/resources/js/*"]
         },
         "skipLibCheck": true,
         "strict": true,
@@ -20,8 +19,8 @@
     },
     "include": [
         "resources/js/**/*",
-        "vendor/narsil/base/resources/js/**/*",
-        "vendor/narsil/cms/resources/js/**/*"
+        "vendor/narsil/dxd/resources/js/**/*",
+        "vendor/narsil/dxd/resources/js/**/*"
     ],
     "exclude": ["node_modules"]
 }

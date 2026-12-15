@@ -4,7 +4,7 @@
     "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
     "This file is @generated automatically"
   ],
-  "content-hash": "6ace02ced05b8823291e147a7f87a96d",
+  "content-hash": "4187757ebc6ead28b297895378a2316a",
   "packages": [
     {
       "name": "bacon/bacon-qr-code",
@@ -3308,173 +3308,16 @@
       "time": "2026-09-29T19:21:12+00:00"
     },
     {
-      "name": "narsil/base",
-      "version": "dev-main",
-      "dist": {
-        "type": "path",
-        "url": "../narsil-base",
-        "reference": "98e5b8ee0f808766b5e5f6812b50574828d91532"
-      },
-      "require": {
-        "gehrisandro/tailwind-merge-laravel": "^1.4",
-        "intervention/image": "^3.11",
-        "laravel/ai": "^1.3",
-        "laravel/fortify": "^1.37",
-        "laravel/framework": "^13.24",
-        "laravel/horizon": "^5.48",
-        "laravel/mcp": "^1.3",
-        "laravel/sanctum": "^4.3",
-        "laravel/tinker": "^3.0",
-        "livewire/livewire": "^4.0",
-        "php": "^8.5",
-        "symfony/models-dev": "^174.0",
-        "tightenco/ziggy": "^2.6"
-      },
-      "type": "library",
-      "extra": {
-        "laravel": {
-          "providers": [
-            "Narsil\\Base\\ServiceProvider"
-          ]
-        }
-      },
-      "autoload": {
-        "psr-4": {
-          "Narsil\\Base\\": "src/"
-        }
-      },
-      "license": [
-        "proprietary"
-      ],
-      "keywords": [
-        "alpine",
-        "blade",
-        "laravel",
-        "livewire",
-        "tailwind"
-      ],
-      "transport-options": {
-        "relative": true
-      }
-    },
-    {
-      "name": "narsil/cms",
-      "version": "dev-main",
-      "dist": {
-        "type": "path",
-        "url": "../narsil-cms",
-        "reference": "351bfabca6fe52bab05152df2c13b4d4cadc2f5f"
-      },
-      "require": {
-        "narsil/base": "dev-main"
-      },
-      "type": "library",
-      "autoload": {
-        "psr-4": {
-          "Narsil\\Cms\\": "src/"
-        }
-      },
-      "scripts": {
-        "post-autoload-dump": [
-          "Illuminate\\Foundation\\ComposerScripts::postAutoloadDump",
-          "@php artisan package:discover --ansi"
-        ],
-        "post-update-cmd": [
-          "@php artisan vendor:publish --tag=laravel-assets --ansi --force"
-        ],
-        "post-root-package-install": [
-          "@php -r \"file_exists('.env') || copy('.env.example', '.env');\""
-        ],
-        "post-create-project-cmd": [
-          "@php artisan key:generate --ansi",
-          "@php -r \"file_exists('database/database.sqlite') || touch('database/database.sqlite');\"",
-          "@php artisan migrate --graceful --ansi"
-        ],
-        "dev": [
-          "Composer\\Config::disableProcessTimeout",
-          "npx concurrently -c \"#93c5fd,#c4b5fd,#fb7185,#fdba74\" \"php artisan serve\" \"php artisan queue:listen --tries=1\" \"php artisan pail --timeout=0\" \"npm run dev\" --names=server,queue,logs,vite"
-        ]
-      },
-      "license": [
-        "proprietary"
-      ],
-      "keywords": [
-        "alpine",
-        "blade",
-        "laravel",
-        "livewire",
-        "tailwind"
-      ],
-      "transport-options": {
-        "relative": true
-      }
-    },
-    {
-      "name": "narsil/cms-form",
-      "version": "dev-main",
-      "dist": {
-        "type": "path",
-        "url": "../narsil-cms-form",
-        "reference": "48e96fd007f89edcebe21ea846a24177bd934e0b"
-      },
-      "require": {
-        "narsil/cms": "dev-main"
-      },
-      "type": "library",
-      "autoload": {
-        "psr-4": {
-          "Narsil\\Cms\\Form\\": "src/"
-        }
-      },
-      "scripts": {
-        "post-autoload-dump": [
-          "Illuminate\\Foundation\\ComposerScripts::postAutoloadDump",
-          "@php artisan package:discover --ansi"
-        ],
-        "post-update-cmd": [
-          "@php artisan vendor:publish --tag=laravel-assets --ansi --force"
-        ],
-        "post-root-package-install": [
-          "@php -r \"file_exists('.env') || copy('.env.example', '.env');\""
-        ],
-        "post-create-project-cmd": [
-          "@php artisan key:generate --ansi",
-          "@php -r \"file_exists('database/database.sqlite') || touch('database/database.sqlite');\"",
-          "@php artisan migrate --graceful --ansi"
-        ],
-        "dev": [
-          "Composer\\Config::disableProcessTimeout",
-          "npx concurrently -c \"#93c5fd,#c4b5fd,#fb7185,#fdba74\" \"php artisan serve\" \"php artisan queue:listen --tries=1\" \"php artisan pail --timeout=0\" \"npm run dev\" --names=server,queue,logs,vite"
-        ]
-      },
-      "license": [
-        "proprietary"
-      ],
-      "keywords": [
-        "alpine",
-        "blade",
-        "laravel",
-        "livewire",
-        "tailwind"
-      ],
-      "transport-options": {
-        "relative": true
-      }
-    },
-    {
       "name": "narsil/demo",
       "version": "dev-main",
       "dist": {
         "type": "path",
         "url": "../narsil-demo",
-        "reference": "2829e1a24ebd1ee986e31c70eae6d01871938d90"
+        "reference": "974ccb4e036f478a198967351527c79ad44b23ae"
       },
       "require": {
         "fakerphp/faker": "^1.24",
-        "narsil/base": "dev-main",
-        "narsil/cms": "dev-main",
-        "narsil/cms-form": "dev-main",
-        "narsil/pim": "dev-main"
+        "narsil/dxd": "dev-main"
       },
       "type": "library",
       "extra": {
@@ -3504,20 +3347,42 @@
       }
     },
     {
-      "name": "narsil/pim",
+      "name": "narsil/dxd",
       "version": "dev-main",
       "dist": {
         "type": "path",
-        "url": "../narsil-pim",
-        "reference": "b90b6a4048a1c4167ce3ec99ff02790f48c81493"
+        "url": "../narsil-dxd",
+        "reference": "d10470685b121852f963c80a8b303c2efd2263fd"
       },
       "require": {
-        "narsil/base": "dev-main"
+        "gehrisandro/tailwind-merge-laravel": "^1.4",
+        "intervention/image": "^3.11",
+        "laravel/ai": "^1.3",
+        "laravel/fortify": "^1.37",
+        "laravel/framework": "^13.24",
+        "laravel/horizon": "^5.48",
+        "laravel/mcp": "^1.3",
+        "laravel/sanctum": "^4.3",
+        "laravel/tinker": "^3.0",
+        "livewire/livewire": "^4.0",
+        "php": "^8.5",
+        "symfony/models-dev": "^174.0",
+        "tightenco/ziggy": "^2.6"
       },
       "type": "library",
+      "extra": {
+        "laravel": {
+          "providers": [
+            "Narsil\\Base\\ServiceProvider"
+          ]
+        }
+      },
       "autoload": {
         "psr-4": {
-          "Narsil\\Pim\\": "src/"
+          "Narsil\\Base\\": "src/Base/",
+          "Narsil\\Cms\\": "src/Cms/",
+          "Narsil\\Dam\\": "src/Dam/",
+          "Narsil\\Pim\\": "src/Pim/"
         }
       },
       "license": [
@@ -9334,11 +9199,8 @@
   "aliases": [],
   "minimum-stability": "dev",
   "stability-flags": {
-    "narsil/base": 20,
-    "narsil/cms": 20,
-    "narsil/cms-form": 20,
     "narsil/demo": 20,
-    "narsil/pim": 20,
+    "narsil/dxd": 20,
     "narsil/skills": 20
   },
   "prefer-stable": true,

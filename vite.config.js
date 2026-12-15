@@ -29,8 +29,7 @@ export default defineConfig(({ mode }) => {
     resolve: {
       alias: {
         "@": path.join(__dirname, "/resources/js"),
-        "@narsil-cms": path.join(__dirname, "/vendor/narsil/cms/resources/js"),
-        "@narsil-ui": path.join(__dirname, "/vendor/narsil/base/resources/js"),
+        "@narsil-ui": path.join(__dirname, "/vendor/narsil/dxd/resources/js"),
       },
       preserveSymlinks: true,
     },

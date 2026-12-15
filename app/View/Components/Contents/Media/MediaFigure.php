@@ -14,8 +14,8 @@ use Illuminate\View\Component;
 use Illuminate\View\ComponentAttributeBag;
 use Narsil\Base\Enums\FileExtensionEnum;
 use Narsil\Base\Enums\FileMimeEnum;
-use Narsil\Base\Models\Storages\Asset;
-use Narsil\Base\Services\Assets\AssetImageService;
+use Narsil\Dam\Models\Storages\Asset;
+use Narsil\Dam\Services\Assets\AssetImageService;
 
 #endregion
 

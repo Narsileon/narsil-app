@@ -9,7 +9,7 @@ namespace App\View\Components\Contents\TextMedia;
 use Illuminate\Contracts\View\View;
 use Illuminate\Support\Arr;
 use Illuminate\View\Component;
-use Narsil\Base\Models\Storages\Asset;
+use Narsil\Dam\Models\Storages\Asset;
 use Narsil\Cms\Database\Seeders\Blocks\TextMediaBlockSeeder;
 use Narsil\Cms\Enums\ContentElements\MediaPosition;
 

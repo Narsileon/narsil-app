@@ -7,7 +7,7 @@ function initializeEditorBridge(): void {
     return;
   }
 
-  import("@narsil-cms/live-editor/core/preview-bridge").then(({ initPreviewBridge }): void => {
+  import("@narsil-ui/live-editor/core/preview-bridge").then(({ initPreviewBridge }): void => {
     initPreviewBridge();
   });
 }

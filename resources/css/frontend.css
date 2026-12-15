@@ -3,7 +3,7 @@
 
 @import "./frontend/font.css";
 @import "./frontend/theme.css";
-@import "../../vendor/narsil/cms/resources/css/app.css";
+@import "../../vendor/narsil/dxd/resources/css/app.css";
 
 @source "../../app/View";
 @source "../../resources/views";

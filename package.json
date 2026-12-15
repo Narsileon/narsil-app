@@ -4,17 +4,14 @@
   "private": true,
   "license": "SEE LICENSE IN LICENSE.md",
   "workspaces": [
-    "vendor/narsil/base",
-    "vendor/narsil/cms",
-    "vendor/narsil/cms-form",
-    "vendor/narsil/pim"
+    "vendor/narsil/dxd"
   ],
   "scripts": {
     "build": "vite build",
     "dev": "vite",
-    "format:check": "prettier --check \"resources/js/**/*.ts\" \"vendor/narsil/cms/resources/js/**/*.ts\"",
-    "format:write": "prettier --write \"resources/js/**/*.ts\" \"vendor/narsil/cms/resources/js/**/*.ts\"",
-    "lint": "eslint \"resources/js/**/*.ts\" \"vendor/narsil/cms/resources/js/**/*.ts\" --ext .ts",
+    "format:check": "prettier --check \"resources/js/**/*.ts\" \"vendor/narsil/dxd/resources/js/**/*.ts\"",
+    "format:write": "prettier --write \"resources/js/**/*.ts\" \"vendor/narsil/dxd/resources/js/**/*.ts\"",
+    "lint": "eslint \"resources/js/**/*.ts\" \"vendor/narsil/dxd/resources/js/**/*.ts\" --ext .ts",
     "preview": "vite preview"
   },
   "devDependencies": {

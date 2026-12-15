@@ -6,10 +6,10 @@
 @import "tailwindcss";
 @import "tw-animate-css";
 
-@import "../../vendor/narsil/base/resources/css/theme.css";
-@import "../../vendor/narsil/base/resources/css/colors.css";
-@import "../../vendor/narsil/base/resources/css/utilities.css";
-@import "../../vendor/narsil/cms/resources/css/app.css";
+@import "../../vendor/narsil/dxd/resources/css/theme.css";
+@import "../../vendor/narsil/dxd/resources/css/colors.css";
+@import "../../vendor/narsil/dxd/resources/css/utilities.css";
+@import "../../vendor/narsil/dxd/resources/css/app.css";
 
 @source "../../vendor/narsil/*/resources/views/**/*.blade.php";
 @source "../../vendor/narsil/*/resources/js";
